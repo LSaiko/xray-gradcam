@@ -4,3 +4,8 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# sys.path guard must run before the src.* imports.
+"examples/*" = ["E402"]
+"tests/*" = ["E402"]

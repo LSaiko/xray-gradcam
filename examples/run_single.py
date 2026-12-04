@@ -46,7 +46,6 @@ from src.gradcam import GradCAM, GradCAMPlusPlus
 from src.model import get_target_layer, load_model, predict
 from src.visualize import overlay_heatmap, preprocess_xray, save_visualization
 
-
 # ---------------------------------------------------------------------------
 # Argument parser
 # ---------------------------------------------------------------------------
@@ -247,7 +246,9 @@ def main(args):
     label      = result["predicted_class"]
     confidence = result["confidence"]
     class_names = ["Normal", "Pneumonia"]
-    explained_label = class_names[explained_idx] if explained_idx < len(class_names) else str(explained_idx)
+    explained_label = (
+        class_names[explained_idx] if explained_idx < len(class_names) else str(explained_idx)
+    )
 
     # ---- 7. Overlay heatmap on original image ----------------------------
     overlaid, colored_heatmap = overlay_heatmap(original_np, cam_array, alpha=0.4)

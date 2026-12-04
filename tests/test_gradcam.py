@@ -35,7 +35,6 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.gradcam import GradCAM, GradCAMPlusPlus
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

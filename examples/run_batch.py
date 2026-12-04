@@ -39,7 +39,6 @@ from src.gradcam import GradCAM, GradCAMPlusPlus
 from src.model import get_target_layer, load_model
 from src.visualize import generate_batch_report
 
-
 # ---------------------------------------------------------------------------
 # Argument parser
 # ---------------------------------------------------------------------------
