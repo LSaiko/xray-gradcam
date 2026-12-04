@@ -36,7 +36,6 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.model import get_target_layer, load_model, predict
 
-
 # ---------------------------------------------------------------------------
 # Module-level helpers
 # ---------------------------------------------------------------------------

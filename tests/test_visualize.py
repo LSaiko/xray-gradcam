@@ -42,7 +42,6 @@ from src.visualize import (
     save_visualization,
 )
 
-
 # ---------------------------------------------------------------------------
 # Shared fixtures
 # ---------------------------------------------------------------------------
@@ -413,7 +412,8 @@ class TestSaveVisualization:
     def panels(self):
         """Three synthetic (224, 224, 3) uint8 arrays for the three panels."""
         rng = np.random.default_rng(seed=99)
-        make = lambda: rng.integers(0, 256, (224, 224, 3), dtype=np.uint8)
+        def make():
+            return rng.integers(0, 256, (224, 224, 3), dtype=np.uint8)
         return make(), make(), make()   # original, overlaid, heatmap
 
     def test_output_file_is_created(self, panels, tmp_path):
@@ -528,8 +528,9 @@ class TestGenerateBatchReport:
         generate_batch_report() must write a PNG file to output_dir for
         each processed image.
         """
-        from src.gradcam import GradCAM
         from pathlib import Path as _P
+
+        from src.gradcam import GradCAM
 
         model, target_layer = tiny_model
         out_dir = tmp_path / "batch3"
@@ -553,8 +554,9 @@ class TestGenerateBatchReport:
         The output file must be named {original_stem}_gradcam.png.
         e.g. 'fake_xray.png' -> 'fake_xray_gradcam.png'.
         """
-        from src.gradcam import GradCAM
         from pathlib import Path as _P
+
+        from src.gradcam import GradCAM
 
         model, target_layer = tiny_model
         with GradCAM(model, target_layer) as cam:
