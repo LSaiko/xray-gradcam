@@ -1,5 +1,7 @@
 # xray-gradcam
 
+[![Tests](https://github.com/LSaiko/xray-gradcam/actions/workflows/tests.yml/badge.svg)](https://github.com/LSaiko/xray-gradcam/actions/workflows/tests.yml)
+
 Grad-CAM explainability for chest X-ray pneumonia detection using DenseNet121.
 
 ---
@@ -102,6 +104,8 @@ Heatmap saved to: /absolute/path/outputs/result.png
 ---
 
 ## Running tests
+
+Quick run: `pytest -q`
 
 ```bash
 pytest tests/ -v --cov=src --cov-report=term-missing
