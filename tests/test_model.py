@@ -329,7 +329,8 @@ class TestGetTargetLayer:
     """get_target_layer() must return a real nn.Conv2d from DenseNet121."""
 
     @pytest.fixture(scope="class")
-    def densenet(self):
+    @classmethod
+    def densenet(cls):
         """
         Build DenseNet121 (weights=None) once per test class.
 
@@ -414,7 +415,8 @@ class TestLoadModel:
     """
 
     @pytest.fixture(scope="class")
-    def bare_checkpoint(self, tmp_path_factory):
+    @classmethod
+    def bare_checkpoint(cls, tmp_path_factory):
         """
         Build DenseNet121(weights=None), replace its head with Linear(1024,2),
         and torch.save() the bare state-dict to a temp file.
@@ -434,7 +436,8 @@ class TestLoadModel:
         return str(ckpt_path)
 
     @pytest.fixture(scope="class")
-    def wrapped_checkpoint(self, tmp_path_factory):
+    @classmethod
+    def wrapped_checkpoint(cls, tmp_path_factory):
         """
         Same weights saved as a Lightning-style wrapper dict:
         {'state_dict': ..., 'epoch': 10}
