@@ -103,6 +103,21 @@ Heatmap saved to: /absolute/path/outputs/result.png
 
 ---
 
+## Demo figure (pipeline demonstration only)
+
+![DEMO Grad-CAM figure: synthetic input, heatmap and overlay from a random-initialised DenseNet121](docs/images/gradcam_demo.png)
+
+**DEMO, not a result.** This figure shows what the visualisation pipeline outputs. The DenseNet121 weights are **random** (fixed seed, no download), and the input is a **synthetic** image generated in code. It is not an X-ray, contains no patient data, and has **no diagnostic meaning**. It is not evidence of model performance.
+
+Regenerate it (CPU only, a few seconds):
+
+```bash
+python scripts/make_demo_figure.py                      # writes docs/images/gradcam_demo.png
+python scripts/make_demo_figure.py --output out/demo.png  # or choose another path
+```
+
+---
+
 ## Running tests
 
 Quick run: `pytest -q`
